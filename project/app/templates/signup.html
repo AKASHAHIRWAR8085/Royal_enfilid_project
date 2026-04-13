@@ -1,0 +1,247 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Enfield - Sign Up</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            /* RE Theme Colors */
+            --primary-bg: #121212;
+            --card-bg: rgba(25, 25, 25, 0.65);
+            --text-main: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --accent-gold: #d4af37;
+            --accent-gold-hover: #f1c40f;
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --input-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-bg);
+            /* High quality motorcycle background */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .brand-title {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--accent-gold), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* Custom Inputs */
+        .custom-input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .custom-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: 0.3s;
+        }
+
+        .form-control {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: #fff;
+            padding: 12px 15px 12px 45px;
+            border-radius: 10px;
+            font-weight: 300;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            color: #fff;
+        }
+        
+        .form-control:focus + i {
+            color: var(--accent-gold);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        /* Gradient Button */
+        .btn-signup {
+            background: linear-gradient(45deg, #a48123, var(--accent-gold));
+            border: none;
+            color: #fff;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn-signup::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(45deg, var(--accent-gold), #a48123);
+            transition: all 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-signup:hover::before {
+            left: 0;
+        }
+        
+        .btn-signup:hover {
+            color: #fff;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .login-link {
+            color: var(--accent-gold);
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .login-link:hover {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(212, 175, 55, 0.5);
+        }
+        
+        .error-msg {
+            font-size: 0.8rem;
+            color: #ff6b6b;
+            margin-top: 5px;
+            display: block;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container d-flex justify-content-center align-items-center min-vh-100 py-5">
+
+        <div class="glass-card p-4 p-md-5">
+
+            <div class="text-center mb-4">
+                <i class="bi bi-shield-check" style="font-size: 2.5rem; color: var(--accent-gold);"></i>
+                <h2 class="brand-title mt-2">Join the Ride</h2>
+                <p class="subtitle">Create your Royal Enfield account today</p>
+            </div>
+
+            <form action="{% url 'signup' %}" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- NAME -->
+                <div class="custom-input-group">
+                    <input type="text" name="name" class="form-control" placeholder="Full Name" required>
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <!-- PHONE -->
+                <div class="custom-input-group">
+                    <input type="number" name="contact" class="form-control" placeholder="Phone Number" required>
+                    <i class="bi bi-telephone"></i>
+                    {% if msg %}
+                        <span class="error-msg"><i class="bi bi-exclamation-circle me-1"></i>{{msg}}</span>
+                    {% endif %}
+                </div>
+
+                <!-- EMAIL -->
+                <div class="custom-input-group">
+                    <input type="email" name="email" class="form-control" placeholder="Email Address" required>
+                    <i class="bi bi-envelope"></i>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="custom-input-group">
+                    <input type="password" name="password" class="form-control" placeholder="Password" required>
+                    <i class="bi bi-lock"></i>
+                    {% if pmsg %}
+                        <span class="error-msg"><i class="bi bi-exclamation-circle me-1"></i>{{pmsg}}</span>
+                    {% endif %}
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="custom-input-group">
+                    <input type="password" name="cpassword" class="form-control" placeholder="Confirm Password" required>
+                    <i class="bi bi-check-circle"></i>
+                </div>
+
+                <!-- BUTTON -->
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-signup">
+                        Ignite Engine <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                </div>
+
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-muted mb-0" style="font-size: 0.9rem;">
+                    Already part of the crew? <a href="{% url 'login' %}" class="login-link">Sign In</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Royal Enfield</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --re-red: #D52B1E;
+            --re-red-hover: #b02318;
+            --bg-dark: #0a0a0c;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(255, 255, 255, 0.08);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --gold: #fbbf24;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(213, 43, 30, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 255, 255, 0.02), transparent 25%);
+            background-attachment: fixed;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--re-red); }
+
+        /* Navbar - Glassmorphism */
+        .navbar-glass {
+            background: rgba(10, 10, 12, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: var(--re-red) !important;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .nav-link {
+            color: var(--text-muted) !important;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-main) !important;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--re-red);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .search-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            border-radius: 8px;
+        }
+        .search-input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--re-red);
+            color: var(--text-main);
+            box-shadow: 0 0 0 3px rgba(213, 43, 30, 0.15);
+        }
+
+        /* Buttons */
+        .btn-brand {
+            background: var(--re-red);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+        .btn-brand:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(213, 43, 30, 0.4);
+            background: var(--re-red-hover);
+        }
+
+        .btn-outline-glass {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 0.5rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-glass:hover {
+            background: var(--glass-bg);
+            color: white; 
+            border-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .btn-cart-nav {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--gold);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .btn-cart-nav:hover {
+            background: rgba(251, 191, 36, 0.2);
+            color: var(--gold);
+            transform: translateY(-2px);
+        }
+        .badge-cart {
+            background: var(--re-red) !important;
+        }
+
+        /* Hero */
+        .hero {
+            padding: 6rem 0 4rem;
+            text-align: center;
+            position: relative;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+        .hero h1 span {
+            color: var(--re-red);
+            background: none;
+            -webkit-text-fill-color: var(--re-red);
+        }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .glass-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(213, 43, 30, 0.3);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 240px;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .glass-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        
+        .glass-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .glass-card .card-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bike-model-tag {
+            font-size: 0.8rem;
+            color: var(--re-red);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+        }
+
+        .bike-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+
+        .bike-specs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+        .spec-badge {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .bike-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .price-rating-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--glass-border);
+        }
+        
+        .bike-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .bike-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .bike-rating {
+            background: rgba(251, 191, 36, 0.1);
+            color: var(--gold);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        .card-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 5rem 0;
+            text-align: center;
+            background: var(--glass-bg);
+            border: 1px dashed var(--glass-border);
+            border-radius: 20px;
+        }
+        .empty-state i {
+            font-size: 4rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: auto;
+            padding: 2rem 0;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(10, 10, 12, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .card-actions { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🔴 NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-glass">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-heptagon-fill"></i> ROYAL ENFIELD
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="bi bi-list fs-2 text-white"></i>
+            </button>
+
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Bikes</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About</a>
+                    </li>
+                </ul>
+                
+                <form action="{% url 'search' %}" method="get" class="d-flex align-items-center gap-2 mb-3 mb-lg-0 me-lg-3">
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent border-end-0 border-secondary search-input">
+                            <i class="bi bi-search text-muted"></i>
+                        </span>
+                        <input class="form-control border-start-0 shadow-none search-input" type="search" name="search" placeholder="Search bikes..." value="{{ request.GET.search }}" />
+                    </div>
+                </form>
+
+                <div class="d-flex align-items-center gap-3">
+                    <a href="{% url 'userdashbord' %}" class="btn btn-outline-glass d-flex align-items-center gap-2" title="Reset Search">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                    </a>
+
+                    <a href="{% url 'cart_page' %}" class="btn btn-cart-nav text-decoration-none px-3 py-2">
+                        <i class="bi bi-cart3 fs-5"></i>
+                        <span class="fw-semibold">Cart</span>
+                        <span class="badge rounded-pill badge-cart position-absolute top-0 start-100 translate-middle">
+                            {{ cart_count|default:"0" }}
+                        </span>
+                    </a>
+
+                    <a href="{% url 'logout' %}" class="btn btn-brand d-flex align-items-center gap-2">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 🔥 HERO -->
+    <section class="hero container">
+        <h1>Ride <span>Pure</span></h1>
+        <p>Discover the power, legacy, and thrill of Royal Enfield. Engineered for the purists, built for the open road.</p>
+    </section>
+
+    <!-- 🏍️ BIKE CARDS -->
+    <main class="container mb-5 pb-4">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <div>
+                <h2 class="fw-bold mb-1">Our Collection</h2>
+                <p class="text-muted mb-0">Explore our premium range of motorcycles.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            {% for i in bikeitems %}
+            <div class="col-xl-4 col-md-6">
+                <div class="glass-card">
+                    <div class="card-img-wrapper">
+                        {% if i.itemimage %}
+                        <img src="{{ i.itemimage.url }}" alt="{{ i.itemname }}" loading="lazy" />
+                        {% else %}
+                        <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
+                            <i class="bi bi-image fs-1"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="card-body">
+                        <div class="bike-model-tag">{{ i.bikemodel.modelname }}</div>
+                        <h3 class="bike-title">{{ i.itemname }}</h3>
+
+                        <div class="bike-specs">
+                            <span class="spec-badge"><i class="bi bi-gear-fill"></i> {{ i.bikemodel.engine }} cc</span>
+                            <span class="spec-badge"><i class="bi bi-palette-fill"></i> {{ i.bikemodel.color }}</span>
+                        </div>
+
+                        <p class="bike-desc">{{ i.description|truncatewords:15 }}</p>
+
+                        <div class="price-rating-row">
+                            <div class="bike-price">
+                                <span>₹</span>{{ i.price }}
+                            </div>
+                            <div class="bike-rating">
+                                <i class="bi bi-star-fill"></i> {{ i.rating }}
+                            </div>
+                        </div>
+
+                        <div class="card-actions mt-auto">
+                            <a href="{% url 'add_to_cart' i.id %}" class="btn btn-outline-glass d-flex justify-content-center align-items-center gap-2">
+                                <i class="bi bi-cart-plus"></i> Add to Cart
+                            </a>
+                            <a href="{% url 'order_now' i.id %}" class="btn btn-brand d-flex justify-content-center align-items-center gap-2">
+                                <i class="bi bi-lightning-charge"></i> Buy Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% empty %}
+            <div class="col-12">
+                <div class="empty-state">
+                    <i class="bi bi-bicycle"></i>
+                    <h3>No Bikes Found</h3>
+                    <p class="text-muted">We couldn't find any bikes matching your search criteria.</p>
+                    {% if request.GET.search %}
+                    <a href="{% url 'userdashbord' %}" class="btn btn-brand mt-3">View All Bikes</a>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+    <!-- ⚫ FOOTER -->
+    <footer class="text-center text-white mt-auto">
+        <div class="container">
+            <p class="mb-0 text-muted">© 2026 Royal Enfield | All Rights Reserved. Crafted for purists.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
