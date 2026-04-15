@@ -379,7 +379,47 @@ def pay_status(req,pk):
 
 
 def admindashbord(req):
-    return render(req,'admindashbord.html')
+    if 'a_data' in req.session:
+        a_data = req.session.get('a_data')
+        total_bikes = Bikeitems.objects.count()
+        total_users = Usersign.objects.count()
+        total_bookings = Order.objects.filter(patment_status=True).count()
+        pending_approvals = Order.objects.filter(patment_status=False).count()
+        
+        return render(req, 'admindashbord.html', {
+            'data': a_data,
+            'total_bikes': total_bikes,
+            'total_users': total_users,
+            'total_bookings': total_bookings,
+            'pending_approvals': pending_approvals,
+            'overview': True
+        })
+    else:
+        return redirect('login')
+
+def show_users(req):
+    if 'a_data' in req.session:
+        a_data = req.session.get('a_data')
+        users = Usersign.objects.all()
+        return render(req, 'admindashbord.html', {
+            'data': a_data,
+            'show_users': True,
+            'users': users
+        })
+    else:
+        return redirect('login')
+
+def show_bookings(req):
+    if 'a_data' in req.session:
+        a_data = req.session.get('a_data')
+        bookings = Order.objects.all()
+        return render(req, 'admindashbord.html', {
+            'data': a_data,
+            'show_bookings': True,
+            'bookings': bookings
+        })
+    else:
+        return redirect('login')
 
 
 

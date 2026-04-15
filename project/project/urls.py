@@ -51,4 +51,6 @@ urlpatterns = [
     path('admindashbord/save_bikemodel/',views.save_bikemodel,name='save_bikemodel'),
     path('admindashbord/add_item/',views.add_item,name='add_item'), 
     path('admindashbord/show_item/',views.show_item,name='show_item'),
+    path('admindashbord/show_users/',views.show_users,name='show_users'),
+    path('admindashbord/show_bookings/',views.show_bookings,name='show_bookings'),
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
