@@ -392,6 +392,18 @@
         </div>
     </nav>
 
+    <!-- 🔴 MESSAGES -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show border-0 shadow-sm" role="alert" style="background: rgba(255,255,255,0.1); backdrop-filter: blur(10px); color: white;">
+            <i class="bi bi-info-circle-fill me-2"></i> {{ message }}
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
     <!-- 🔥 HERO -->
     <section class="hero container">
         <h1>Ride <span>Pure</span></h1>
@@ -445,7 +457,7 @@
                             <a href="{% url 'add_to_cart' i.id %}" class="btn btn-outline-glass d-flex justify-content-center align-items-center gap-2">
                                 <i class="bi bi-cart-plus"></i> Add to Cart
                             </a>
-                            <a href="{% url 'order_now' i.id %}" class="btn btn-brand d-flex justify-content-center align-items-center gap-2">
+                            <a href="{% url 'paynow' i.id %}" class="btn btn-brand d-flex justify-content-center align-items-center gap-2">
                                 <i class="bi bi-lightning-charge"></i> Buy Now
                             </a>
                         </div>

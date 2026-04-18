@@ -173,9 +173,19 @@ def reset(req):
 
 
 
+from django.db.models import Sum
+
 def userdashbord(req):
-    data = Bikeitems.objects.all()   # 🔥 data fetch karo
-    return render(req,'userdashbord.html', {'bikeitems': data})
+    data = Bikeitems.objects.all()
+    user_id = req.session.get('user_id')
+    cart_count = 0
+    if user_id:
+        cart_count = Cart.objects.filter(user_id=user_id).aggregate(total=Sum('quantity'))['total'] or 0
+    
+    return render(req, 'userdashbord.html', {
+        'bikeitems': data,
+        'cart_count': cart_count
+    })
 
 
 def logout(req):
@@ -204,15 +214,15 @@ def search(request):
     else:
         bikeitems = Bikeitems.objects.all()
 
+    cart_count = 0
+    if 'user_id' in request.session:
+        cart_count = Cart.objects.filter(user_id=request.session['user_id']).aggregate(total=Sum('quantity'))['total'] or 0
+
     return render(request, 'userdashbord.html', {
-        'bikeitems': bikeitems
+        'bikeitems': bikeitems,
+        'cart_count': cart_count
     })
 
-def userdashbord(request):
-    data = Bikeitems.objects.all()
-    return render(request, 'userdashbord.html', {
-        'bikeitems': data
-    })
 
 
 
@@ -232,7 +242,8 @@ def add_to_cart(req, id):
         if not created:
             cart_item.quantity += 1
             cart_item.save()
-
+        
+        messages.success(req, f"{item.itemname} added to cart")
         return redirect('userdashbord')
     
     else:
@@ -296,7 +307,7 @@ def order_now(req, id):
 def paynow(req, pk):
     if 'user_id' in req.session:
         item = Bikeitems.objects.get(id=pk)
-        return render(req, 'order_now.html', {
+        return render(req, 'payment.html', {
             'item_details': item
         })
     else:
@@ -346,10 +357,14 @@ def payment_amount(req, pk):
             amount=amount_rupees
         )
 
+        user_id = req.session.get('user_id')
+        user_data = Usersign.objects.filter(id=user_id).first() if user_id else None
+
         return render(req, 'payment.html', {
             'payment': payment,
             'amount': amount_rupees,
             'data': a_data,
+            'user_data': user_data,
             'item_details': item_details
         })
 
@@ -358,15 +373,20 @@ def payment_amount(req, pk):
 
 
 # 🔹 PAYMENT SUCCESS
-def pay_status(req,pk):
-    print(req.POST)
+def pay_status(req, pk):
     rpi = req.POST.get('razorpay_payment_id')
     roi = req.POST.get('razorpay_order_id')
-    old_roi=Order.objects.get(order_id=roi)
-    old_roi.rezorpay = rpi
-    old_roi.patment_status = True
-    old_roi.save()
-    return render(req, 'success.html')
+    
+    try:
+        old_roi = Order.objects.get(order_id=roi)
+        old_roi.rezorpay = rpi
+        old_roi.patment_status = True
+        old_roi.save()
+        return render(req, 'success.html')
+    except Order.DoesNotExist:
+        return HttpResponse("Payment record not found. Please contact support.")
+    except Exception as e:
+        return HttpResponse(f"An error occurred: {str(e)}")
 
 
 
